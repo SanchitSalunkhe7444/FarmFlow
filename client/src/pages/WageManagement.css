@@ -1,0 +1,419 @@
+
+.wage-page {
+  min-height: 100vh;
+  background: #f5f8f5;
+  color: #24352a;
+}
+
+.wage-container {
+  max-width: 1450px;
+  margin: auto;
+  padding: 35px 40px;
+}
+
+.wage-heading,
+.section-heading,
+.wage-section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.wage-heading {
+  margin-bottom: 30px;
+}
+
+.wage-eyebrow {
+  color: #38834c;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.wage-heading h1 {
+  font-size: 32px;
+  margin: 8px 0;
+  color: #1d3927;
+}
+
+.wage-heading p,
+.section-heading p,
+.wage-section-title p {
+  color: #77847a;
+  margin: 5px 0;
+  font-size: 14px;
+}
+
+.wage-heading-icon {
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: #e4f3e7;
+  font-size: 30px;
+}
+
+.wage-generator,
+.wage-table-section {
+  background: white;
+  border: 1px solid #e7eee8;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 5px 20px rgba(35, 70, 43, 0.04);
+}
+
+.wage-generator {
+  margin-bottom: 30px;
+}
+
+.section-heading h2,
+.wage-section-title h2 {
+  font-size: 19px;
+  color: #24442e;
+  margin: 0;
+}
+
+.generator-icon {
+  font-size: 25px;
+}
+
+.generator-controls {
+  display: flex;
+  align-items: end;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+}
+
+.wage-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 180px;
+  flex: 1;
+}
+
+.wage-field label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #52665a;
+}
+
+.wage-field input,
+.wage-field select {
+  height: 46px;
+  border: 1px solid #dce6dd;
+  border-radius: 9px;
+  padding: 0 13px;
+  background: #fbfdfb;
+  color: #2b4031;
+  font-size: 14px;
+  outline: none;
+}
+
+.wage-field input:focus,
+.wage-field select:focus {
+  border-color: #399354;
+  box-shadow: 0 0 0 3px rgba(57, 147, 84, 0.1);
+}
+
+.generate-btn {
+  height: 46px;
+  padding: 0 23px;
+  border: none;
+  border-radius: 9px;
+  background: #267b3c;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.generate-btn:hover {
+  background: #1d6030;
+  transform: translateY(-2px);
+}
+
+.generate-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.wage-section-title {
+  margin: 30px 0 18px;
+}
+
+.wage-section-title > span,
+.record-count {
+  background: #eaf5ec;
+  color: #287b40;
+  padding: 8px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.wage-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.wage-stat-card {
+  background: white;
+  border: 1px solid #e7eee8;
+  border-radius: 15px;
+  padding: 22px;
+  box-shadow: 0 5px 20px rgba(35, 70, 43, 0.04);
+  transition: 0.2s ease;
+}
+
+.wage-stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 25px rgba(35, 70, 43, 0.09);
+}
+
+.stat-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  margin-bottom: 17px;
+}
+
+.workers-icon {
+  background: #e8f0ff;
+}
+
+.days-icon {
+  background: #fff2dc;
+}
+
+.salary-icon {
+  background: #e4f5e8;
+}
+
+.pending-icon {
+  background: #f2eaff;
+}
+
+.wage-stat-card p {
+  color: #718076;
+  font-size: 13px;
+  margin: 0 0 9px;
+}
+
+.wage-stat-card h2 {
+  font-size: 25px;
+  color: #203d29;
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+}
+
+.wage-stat-card > span {
+  color: #9aa59d;
+  font-size: 11px;
+}
+
+.wage-table-section {
+  margin-bottom: 35px;
+}
+
+.table-heading {
+  margin-bottom: 22px;
+}
+
+.wage-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.wage-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.wage-table th {
+  background: #f4f8f4;
+  color: #627568;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 16px 14px;
+}
+
+.wage-table td {
+  padding: 15px 14px;
+  border-bottom: 1px solid #edf1ed;
+  font-size: 13px;
+  color: #526157;
+}
+
+.wage-table tbody tr:hover {
+  background: #f9fcf9;
+}
+
+.worker-cell {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.worker-avatar {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e5f3e8;
+  color: #287b40;
+  font-weight: 800;
+}
+
+.worker-cell strong {
+  display: block;
+  color: #2a4030;
+  font-size: 13px;
+}
+
+.worker-cell small {
+  display: block;
+  margin-top: 4px;
+  color: #96a198;
+  font-size: 11px;
+}
+
+.salary-value {
+  color: #287b40 !important;
+  font-weight: 800;
+}
+
+.payment-badge {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.payment-badge.paid {
+  background: #e3f5e8;
+  color: #238344;
+}
+
+.payment-badge.pending {
+  background: #fff1dc;
+  color: #b77816;
+}
+
+.payment-badge.partial {
+  background: #e8efff;
+  color: #4267b2;
+}
+
+.wage-empty {
+  text-align: center;
+  padding: 50px 15px;
+  color: #87938a;
+}
+
+.wage-empty > div {
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+.wage-empty h3 {
+  color: #34523d;
+  margin: 10px 0;
+}
+
+.wage-empty p {
+  font-size: 13px;
+}
+
+.wage-alert {
+  padding: 13px 16px;
+  border-radius: 9px;
+  margin-bottom: 18px;
+  font-size: 13px;
+}
+
+.wage-alert.error {
+  background: #fff0f0;
+  color: #c0392b;
+}
+
+.wage-alert.success {
+  background: #eaf7ed;
+  color: #287b40;
+}
+
+@media (max-width: 1000px) {
+  .wage-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .wage-container {
+    padding: 22px 15px;
+  }
+
+  .wage-heading h1 {
+    font-size: 25px;
+  }
+
+  .wage-generator,
+  .wage-table-section {
+    padding: 18px;
+  }
+
+  .wage-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .generator-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .wage-field {
+    width: 100%;
+  }
+
+  .generate-btn {
+    width: 100%;
+  }
+}
+
+
+.payment-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.payment-controls input {
+  width: 100px;
+  min-width: 85px;
+  height: 38px;
+  padding: 0 9px;
+  border: 1px solid #dce6dd;
+  border-radius: 7px;
+  outline: none;
+}
+
+.payment-controls .generate-btn {
+  height: 38px;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+

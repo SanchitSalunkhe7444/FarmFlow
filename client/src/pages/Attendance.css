@@ -1,0 +1,129 @@
+
+/* ===== ATTENDANCE TIME DISPLAY ===== */
+
+.attendance-time-display {
+  padding: 14px;
+  background: #f3f8f3;
+  border: 1px solid #dce8dd;
+  border-radius: 9px;
+  color: #278348;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* ===== ATTENDANCE STATUS ===== */
+
+.attendance-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  background: #f5f9f5;
+  border-radius: 9px;
+  margin: 20px 0;
+  color: #526458;
+}
+
+.attendance-status strong {
+  color: #c18a29;
+  text-transform: capitalize;
+}
+
+.attendance-status strong.present {
+  color: #278348;
+}
+
+/* ===== ATTENDANCE ACTIONS ===== */
+
+.attendance-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.attendance-checkout {
+  width: 100%;
+  padding: 15px;
+  background: #315e9b;
+  color: white;
+  border: 0;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.attendance-checkout:hover {
+  background: #244b7e;
+  transform: translateY(-2px);
+}
+
+.attendance-checkout:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.attendance-actions .attendance-submit {
+  margin: 0;
+}
+
+/* ===== TABLET ===== */
+
+@media (max-width: 768px) {
+  .attendance-status {
+    padding: 13px;
+    margin: 16px 0;
+  }
+
+  .attendance-actions {
+    gap: 10px;
+  }
+
+  .attendance-checkout {
+    padding: 13px;
+    font-size: 14px;
+  }
+}
+
+/* ===== MOBILE ===== */
+
+@media (max-width: 500px) {
+  .attendance-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .attendance-time-display {
+    padding: 12px;
+    font-size: 16px;
+  }
+
+  .attendance-status {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 13px;
+    font-size: 14px;
+  }
+
+  .attendance-checkout {
+    padding: 14px;
+    font-size: 14px;
+  }
+}
+
+/* ===== SMALL MOBILE ===== */
+
+@media (max-width: 350px) {
+  .attendance-time-display {
+    font-size: 14px;
+  }
+
+  .attendance-status {
+    font-size: 13px;
+  }
+}
