@@ -19,7 +19,7 @@ function Attendance() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/attendance/${workerId}`
+        `https://farmflow-backend-248s.onrender.com/api/attendance/${workerId}`
       );
       const data = await response.json();
 
@@ -48,7 +48,7 @@ function Attendance() {
       const isCheckIn = action === "check-in";
 
       const response = await fetch(
-        `http://localhost:5000/api/attendance/${action}`,
+        `https://farmflow-backend-248s.onrender.com/api/attendance/${action}`,
         {
           method: isCheckIn ? "POST" : "PUT",
           headers: { "Content-Type": "application/json" },

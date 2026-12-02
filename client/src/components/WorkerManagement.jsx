@@ -1,6 +1,8 @@
 
 import React, { useEffect, useState } from "react";
 
+const API_BASE_URL = "https://farmflow-backend-248s.onrender.com/api";
+
 function WorkerManagement() {
   const [workers, setWorkers] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -25,9 +27,7 @@ function WorkerManagement() {
       setLoading(true);
       setError("");
 
-      const response = await fetch(
-        "http://localhost:5000/api/workers"
-      );
+      const response = await fetch(`${API_BASE_URL}/workers`);
 
       const data = await response.json();
 
@@ -84,7 +84,7 @@ function WorkerManagement() {
       setSuccess("");
 
       const response = await fetch(
-        `http://localhost:5000/api/workers/${selectedWorker._id}`,
+        `${API_BASE_URL}/workers/${selectedWorker._id}`,
         {
           method: "PUT",
           headers: {
@@ -105,9 +105,7 @@ function WorkerManagement() {
 
       setWorkers((prev) =>
         prev.map((worker) =>
-          worker._id === selectedWorker._id
-            ? data.worker
-            : worker
+          worker._id === selectedWorker._id ? data.worker : worker
         )
       );
 
@@ -134,7 +132,7 @@ function WorkerManagement() {
       setSuccess("");
 
       const response = await fetch(
-        `http://localhost:5000/api/workers/${worker._id}`,
+        `${API_BASE_URL}/workers/${worker._id}`,
         {
           method: "DELETE",
         }

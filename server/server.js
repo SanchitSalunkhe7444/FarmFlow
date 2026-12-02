@@ -1,4 +1,3 @@
-
 const express = require("express");
 const cors = require("cors");
 const http = require("http");
@@ -17,9 +16,15 @@ const aiInsightRoutes = require("./routes/aiInsightRoutes");
 const app = express();
 const server = http.createServer(app);
 
+// Allowed Frontend URLs
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://farm-flow-sigma.vercel.app"
+];
+
 // Middleware
 app.use(cors({
-  origin: "http://localhost:5173",
+  origin: allowedOrigins,
   methods: ["GET", "POST", "PUT", "DELETE"]
 }));
 
@@ -39,7 +44,7 @@ connectDB();
 // Socket.IO Setup
 const io = new Server(server, {
   cors: {
-    origin: "http://localhost:5173",
+    origin: allowedOrigins,
     methods: ["GET", "POST"]
   }
 });

@@ -26,8 +26,8 @@ function TaskManagement() {
       setError("");
 
       const [workerResponse, taskResponse] = await Promise.all([
-        fetch("http://localhost:5000/api/workers"),
-        fetch("http://localhost:5000/api/tasks"),
+        fetch("https://farmflow-backend-248s.onrender.com/api/workers"),
+        fetch("https://farmflow-backend-248s.onrender.com/api/tasks"),
       ]);
 
       const workerData = await workerResponse.json();
@@ -73,7 +73,7 @@ function TaskManagement() {
       setError("");
       setSuccess("");
 
-      const response = await fetch("http://localhost:5000/api/tasks", {
+      const response = await fetch("https://farmflow-backend-248s.onrender.com/api/tasks", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

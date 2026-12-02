@@ -21,7 +21,7 @@ function WageManagement() {
       setError("");
 
       const response = await fetch(
-        `http://localhost:5000/api/wages?month=${month}&year=${year}`
+       `https://farmflow-backend-248s.onrender.com/api/wages?month=${month}&year=${year}`
       );
       const data = await response.json();
 
@@ -45,7 +45,7 @@ function WageManagement() {
       setSuccess("");
 
       const response = await fetch(
-        "http://localhost:5000/api/wages/generate",
+        "https://farmflow-backend-248s.onrender.com/api/wages/generate",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -79,7 +79,7 @@ function WageManagement() {
       setSuccess("");
 
       const response = await fetch(
-        `http://localhost:5000/api/wages/pay/${wageId}`,
+        `https://farmflow-backend-248s.onrender.com/api/wages/pay/${wageId}`,
         {
           method: "PUT",
           headers: { "Content-Type": "application/json" },

@@ -22,7 +22,7 @@ function AdminDashboard() {
     const fetchWorkerCount = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5000/api/workers"
+          "https://farmflow-backend-248s.onrender.com/api/workers"
         );
 
         const data = await response.json();

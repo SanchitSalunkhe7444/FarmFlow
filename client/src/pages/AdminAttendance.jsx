@@ -23,7 +23,7 @@ function AdminAttendance() {
       setError("");
 
       const response = await fetch(
-        "http://localhost:5000/api/attendance/admin/all"
+        "https://farmflow-backend-248s.onrender.com/api/attendance/admin/all"
       );
 
       const data = await response.json();

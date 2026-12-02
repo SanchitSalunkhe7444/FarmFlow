@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import Navbar from "../components/Navbar";
 
@@ -14,6 +13,8 @@ function WorkerDashboard() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
+  const API_BASE_URL = "https://farmflow-backend-248s.onrender.com/api";
+
   // Fetch Logged-in Worker Details
   useEffect(() => {
     const savedWorker = localStorage.getItem("worker");
@@ -26,7 +27,6 @@ function WorkerDashboard() {
 
     try {
       const workerData = JSON.parse(savedWorker);
-
       setWorker(workerData);
 
       if (!workerData.id) {
@@ -37,7 +37,6 @@ function WorkerDashboard() {
 
       fetchTasks(workerData.id);
       fetchAttendance(workerData.id);
-
     } catch (err) {
       setError("Invalid worker details. Please login again.");
       setLoading(false);
@@ -48,7 +47,7 @@ function WorkerDashboard() {
   const fetchTasks = async (workerId) => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/tasks?workerId=${workerId}`
+        `${API_BASE_URL}/tasks?workerId=${workerId}`
       );
 
       const data = await response.json();
@@ -58,7 +57,6 @@ function WorkerDashboard() {
       }
 
       setTasks(data.tasks || []);
-
     } catch (err) {
       setError(err.message);
     } finally {
@@ -70,7 +68,7 @@ function WorkerDashboard() {
   const fetchAttendance = async (workerId) => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/attendance/${workerId}`
+        `${API_BASE_URL}/attendance/${workerId}`
       );
 
       const data = await response.json();
@@ -80,7 +78,6 @@ function WorkerDashboard() {
       }
 
       setAttendance(data.attendance);
-
     } catch (err) {
       setError(err.message);
     }
@@ -96,7 +93,7 @@ function WorkerDashboard() {
       setSuccess("");
 
       const response = await fetch(
-        "http://localhost:5000/api/attendance/check-in",
+        `${API_BASE_URL}/attendance/check-in`,
         {
           method: "POST",
           headers: {
@@ -116,7 +113,6 @@ function WorkerDashboard() {
 
       setAttendance(data.attendance);
       setSuccess("Attendance marked successfully! Have a productive day.");
-
     } catch (err) {
       setError(err.message);
     } finally {
@@ -134,7 +130,7 @@ function WorkerDashboard() {
       setSuccess("");
 
       const response = await fetch(
-        "http://localhost:5000/api/attendance/check-out",
+        `${API_BASE_URL}/attendance/check-out`,
         {
           method: "PUT",
           headers: {
@@ -154,7 +150,6 @@ function WorkerDashboard() {
 
       setAttendance(data.attendance);
       setSuccess("Check-out successful! Your working hours have been calculated.");
-
     } catch (err) {
       setError(err.message);
     } finally {
@@ -175,7 +170,7 @@ function WorkerDashboard() {
       setSuccess("");
 
       const response = await fetch(
-        `http://localhost:5000/api/tasks/${taskId}/status`,
+        `${API_BASE_URL}/tasks/${taskId}/status`,
         {
           method: "PUT",
           headers: {
@@ -201,7 +196,6 @@ function WorkerDashboard() {
       );
 
       await fetchTasks(worker.id);
-
     } catch (err) {
       setError(err.message);
     } finally {
